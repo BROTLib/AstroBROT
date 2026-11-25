@@ -3,7 +3,7 @@
 AstroBROT is the **astronomical calculations library** of the BROT project —
 the real-time celestial-mechanics and coordinate-transformation layer for the
 BROTLib-based robotic telescope control system. It is written in IEC 61131-3
-Structured Text for the **Beckhoff TwinCAT 3** platform (version 0.3.0).
+Structured Text for the **Beckhoff TwinCAT 3** platform.
 
 The algorithms are ported from established astronomical references:
 [IDLAstro](https://github.com/wlandsman/IDLAstro) (NASA/GSFC), **NOVAS F3.1**
@@ -100,7 +100,7 @@ and check the results against golden values from the Python port and, with hard 
 the celestial poles, observers at the poles, the zenith, RA / azimuth wrap-around and out-of-range angles, plus behaviour
 that only repeated calls show: blocks must not modify their inputs or keep state between calls. Setup, how to run and the known gaps are in
 [AstroBROTTests/README.md](AstroBROTTests/README.md). CI (`tcbuild.yml`, every push) installs the library, builds `AstroBROTTests` and runs the suites on the self-hosted runner's
-user-mode runtime; `tcbuild.yml` (every push) is only a compile check. The 7-day trial license is renewed by hand, and the
+user-mode runtime. The 7-day trial license is renewed by hand, and the
 run fails with a clear message once it has expired.
 
 ## Dependencies
@@ -112,7 +112,7 @@ Beckhoff system libraries: `Tc2_Standard`, `Tc2_Math`, `Tc2_System`,
 ## Building and deployment
 
 The library is built with TwinCAT 3.1 in TwinCAT XAE (standalone PLC project, no task or
-target; compiled library v0.3.0, company
+target; company
 `BROT`, referenced by consumers as `AstroBROT, * (BROT)`). It is never deployed
 from this project; there are no boot projects.
 
